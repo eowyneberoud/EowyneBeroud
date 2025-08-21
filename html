@@ -1,0 +1,315 @@
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automatisation n8n — Gagne 100+ heures / mois</title>
+  <meta name="description" content="Automatisation sur-mesure avec n8n : libère 100+ heures par mois, structure tes process et scale sans recruter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+--bg: #11131a; /* ardoise bleutée douce */
+--bg-2: #171a23; /* profondeur subtile */
+--text: #f4f6fb; /* blanc doux */
+--muted: #c6cbe0; /* gris lavande */
+--accent-1: #b79cff; /* lilas */
+--accent-2: #ffb7e1; /* rose pastel */
+--accent-3: #9fe0ff; /* bleu glacier pastel */
+--glass: rgba(255,255,255,0.06);
+--border: rgba(255,255,255,0.14);
+--success: #7fe3c6; /* vert menthe doux */
+--warning: #ffe7b2; /* jaune pastel */
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background: radial-gradient(1200px 800px at 80% -10%, rgba(109,94,252,0.25), transparent 60%), radial-gradient(900px 700px at 10% 10%, rgba(42,167,255,0.18), transparent 60%), linear-gradient(180deg, var(--bg), var(--bg-2)); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    a { color: var(--muted); text-decoration: none; }
+    a:hover { color: #fff; }
+    .container { width: min(1120px, 92vw); margin: 0 auto; }
+    header.nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(11,16,32,0.9), rgba(11,16,32,0.5)); border-bottom: 1px solid var(--border); }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .brand { display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:0.4px; }
+    .brand-badge { width:28px; height:28px; border-radius:8px; background: conic-gradient(from 180deg at 50% 50%, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1)); box-shadow: 0 8px 30px rgba(109,94,252,0.35); }
+    nav a { margin-inline: 10px; font-weight:500; opacity:0.9; }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding: 12px 18px; border-radius: 14px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color:#fff; border:1px solid rgba(255,255,255,0.15); box-shadow: 0 8px 30px rgba(45,120,255,0.35); font-weight:700; letter-spacing:0.2px; }
+    .btn:hover { filter: brightness(1.05); transform: translateY(-1px); transition: 160ms ease; }
+    .btn.ghost { background: transparent; border:1px solid var(--border); color:#fff; box-shadow:none; }
+    /* Hero */
+    #hero { padding: 88px 0 48px; position: relative; overflow:hidden; }
+    .halo { position:absolute; inset: -10% -10% auto -10%; height: 400px; background: radial-gradient(60% 60% at 50% 50%, rgba(109,94,252,0.28), transparent 60%); filter: blur(40px); z-index: -1; }
+    .hero-grid { display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 42px; align-items: center; }
+    .kicker { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background: var(--glass); border:1px solid var(--border); font-size:12px; letter-spacing:0.3px; }
+    .title { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; font-weight: 900; letter-spacing: -0.5px; margin: 12px 0 16px; }
+    .title .gradient { background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .subtitle { font-size: clamp(16px, 2.6vw, 20px); color: var(--muted); max-width: 60ch; }
+    .cta-row { display:flex; gap:12px; margin-top: 24px; flex-wrap: wrap; }
+    .hero-card { background: var(--glass); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display:grid; gap: 14px; }
+    .stat { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border:1px solid var(--border); }
+    .stat b { font-size:18px; }
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-title { font-size: clamp(24px, 4vw, 36px); font-weight: 800; margin-bottom: 16px; }
+    .section-desc { color: var(--muted); max-width: 75ch; }
+    /* Why automate */
+    .split { display:grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+    .card { background: var(--glass); border:1px solid var(--border); border-radius:18px; padding:22px; }
+    .list { display:grid; gap: 12px; margin: 12px 0 0; }
+    .li { display:flex; gap:12px; align-items:flex-start; }
+    .dot { margin-top: 7px; width:8px; height:8px; border-radius:50%; background: linear-gradient(90deg, var(--accent-2), var(--accent-1)); box-shadow: 0 0 0 4px rgba(109,94,252,0.15); }
+    /* n8n visual placeholder */
+    .n8n-placeholder { min-height: 280px; border-radius: 16px; border:1px dashed rgba(159,176,255,0.5); display:grid; place-items:center; color: var(--muted); background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); }
+    /* App grid */
+    .logo-grid { display:grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 22px; }
+    .logo { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-weight:600; color:#dbe4ff; letter-spacing:0.3px; }
+    /* Use cases */
+    .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    /* Contact */
+    form { display:grid; gap: 12px; margin-top: 18px; }
+    input, textarea { width:100%; padding:14px 14px; border-radius: 12px; border:1px solid var(--border); background: rgba(255,255,255,0.06); color:#fff; font: inherit; }
+    textarea { min-height: 120px; resize: vertical; }
+    /* Footer */
+    footer { padding: 40px 0 60px; border-top:1px solid var(--border); color: var(--muted); }
+    .foot { display:flex; align-items:center; justify-content:space-between; gap: 16px; flex-wrap: wrap; }
+    /* Responsive */
+    @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } .split { grid-template-columns: 1fr; } .logo-grid { grid-template-columns: repeat(3, 1fr); } .grid-3 { grid-template-columns: 1fr; } }
+    /* Bannière défilante */
+.banner {
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 0;
+  white-space: nowrap;
+  position: relative;
+}
+.banner-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll-left 20s linear infinite;
+}
+.banner-track span {
+  margin-right: 60px;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+@keyframes scroll-left {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-100%); }
+}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <span>EB • Automatisation n8n • IA </span>
+      </div>
+      <nav>
+        <a href="#why">Pourquoi automatiser</a>
+        <a href="#n8n">n8n</a>
+        <a href="#apps">Apps</a>
+        <a href="#usecases">Cas d'usage</a>
+        <a href="#contact" class="btn" style="padding:8px 14px;">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="container">
+      <div class="halo"></div>
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Workflows • IA • Ops</span>
+          <h1 class="title">
+            Libère <span class="gradient"> + 100 heures / mois</span>
+            grâce à des workflows qui travaillent pour toi.
+          </h1>
+          <p class="subtitle">Je conçois et déploie des automatisations n8n sur-mesure pour connecter tes outils, éliminer les tâches répétitives et scaler sans recruter.</p>
+          <div class="cta-row">
+            <a href="#contact" class="btn">Parler d'un projet</a>
+            <a href="#apps" class="btn ghost">Voir ce que j'automatise</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat"><span>⚡️</span><div><b>–70% de tâches manuelles</b><div class="sub">sur les processus récurrents</div></div></div>
+           <div class="stat"><span>🛡️</span><div><b>+3x plus rapide que recruter un salarié</b><div class="sub">économise +3 000€ en moyenne</div></div></div>
+          <div class="stat"><span>🧩</span><div><b>Intégrations no-code & API</b><div class="sub">n8n, webhooks, bases de données</div></div></div>
+          <div class="stat"><span>🛡️</span><div><b>Fiable & traçable</b><div class="sub">logs, alertes, reprises sur erreur</div></div></div>
+        </div>
+      </div>
+    </section>
+<!-- Bannière défilante -->
+<div class="banner">
+  <div class="banner-track">
+    <span>⚡️ Automatise dès aujourd’hui et commence à gagner du temps + de l’argent dès demain. ⚡️</span>
+    <span>⚡️ Automatise dès aujourd’hui et commence à gagner du temps + de l’argent dès demain. ⚡️</span>
+    <span>⚡️ Automatise dès aujourd’hui et commence à gagner du temps + de l’argent dès demain. ⚡️</span>
+  </div>
+</div>
+ <!-- WHY AUTOMATE -->
+    <section id="why">
+      <div class="container">
+        <h2 class="section-title">Chaque mois sans automatisation = des milliers € perdus&nbsp;?</h2>
+        <p class="section-desc">L’automatisation ne remplace pas l’humain, elle décuple son impact.
+En connectant tes outils (CRM, email, facturation, support, analytics), tu récupères +100h/mois, tu réduis les erreurs coûteuses et tu accélères la croissance sans embaucher.</p>
+        <div class="split">
+          <div class="card">
+            <h3>Impact business direct</h3>
+            <div class="list">
+              <div class="li"><div class="dot"></div><div><b>⏱ Temps gagné</b> : relances, exports, mises à jour → jusqu’à +25h/semaine libérées.</div></div>
+              <div class="li"><div class="dot"></div><div><b>💰 Revenus </b> : nurturing emails, paniers abandonnés → +15 à 30% de conversions en plus.</div></div>
+              <div class="li"><div class="dot"></div><div><b>✅ Qualité</b> : zéro oubli, moins d’erreurs → jusqu’à -80% de bugs ou de doublons.</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Stack n8n en action</h3>
+            <p class="section-desc">Visualise tes flux : déclencheurs, conditions, routes, webhooks, boucles. Ici tu pourras insérer une capture de ton workflow n8n.</p>
+            <div class="n8n-placeholder">
+            <img src = https://n8niostorageaccount.blob.core.windows.net/n8nio-strapi-blobs-prod/assets/itops_usecase_c6599aa8ef.png alt=photon8n width="600"> </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ <!-- APPS -->
+    <section id="apps">
+      <div class="container">
+        <h2 class="section-title">Applications que je connecte & automatise</h2>
+        <p class="section-desc">Si une app a une API, on peut l’orchestrer. Voici un aperçu des outils les plus demandés.</p>
+        <div class="logo-grid">
+            <div class="logo">
+             <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg" alt="Notion" width="60">
+            </div>
+             <div class="logo">
+            <img src="https://cdn.iconscout.com/icon/free/png-256/free-airtable-1482122-1254387.png" alt="Airtable" width="60">
+            </div>
+            <div class="logo">
+            <img src="https://images.icon-icons.com/836/PNG/512/Trello_icon-icons.com_66775.png" alt="Trello" width="60">
+            </div>
+            <div class="logo">
+            <img src="https://www.make.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fun655fb9wln6%2FappIcon-revolut%2F2b398fdcc0f62a0df2595cb923352e03%2Frevolut.png&w=3840&q=90" alt="Revolut" width="60">
+            </div>
+            <div class="logo">
+            <img src="https://cdn.freebiesupply.com/logos/large/2x/shopify-logo-png-transparent.png" alt="Shopify" width="60">
+            </div>
+            <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/WooCommerce2025_logo.svg/langfr-330px-WooCommerce2025_logo.svg.png" alt="WOO Commerce" width="120">
+            </div>
+            <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/800px-Google_2015_logo.svg.png" alt="Google " width="120">
+            </div>
+            <div class="logo">
+            <img src="https://www.dedi-agency.com/app/uploads/2019/12/hubspot-logo-blanc.png" alt="Hubspot" width="120">
+            </div>
+            <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/fr/thumb/9/98/Discord_logo.svg/langfr-2880px-Discord_logo.svg.png" alt="Discord" width="140">
+            </div>
+            <div class="logo">
+            <img src="https://cdn.pixabay.com/photo/2021/11/01/15/20/meta-logo-6760788_1280.png" alt="MEta" width="100">
+            </div>
+            </div>
+        </div>
+      </div>
+    </section>
+ <!-- USE CASES -->
+    <section id="usecases">
+      <div class="container">
+        <h2 class="section-title">Tout ce que tu peux automatiser pour gagner du temps & de l’argent</h2>
+        <p class="section-desc">Des flux d’acquisition aux opérations back-office, j’automatise de bout en bout pour que tu te concentres sur la valeur.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Marketing & Growth</h3>
+            <ul class="list">
+              <li class="li"><div class="dot"></div><div>Lead capture → CRM + tag + email de bienvenue</div></li>
+              <li class="li"><div class="dot"></div><div>Lead scoring + nurturing multi-étapes</div></li>
+              <li class="li"><div class="dot"></div><div>Relance panier abandonné / contenus dynamiques</div></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Ops & Productivité</h3>
+            <ul class="list">
+              <li class="li"><div class="dot"></div><div>Sync Notion ⇄ Airtable ⇄ Sheets</div></li>
+              <li class="li"><div class="dot"></div><div>Génération de documents (devis, factures) & envoi</div></li>
+              <li class="li"><div class="dot"></div><div>Alertes Slack/Discord en temps réel (erreurs, ventes)</div></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>E‑commerce & Paiements</h3>
+            <ul class="list">
+              <li class="li"><div class="dot"></div><div>Stripe → compta (catégorisation, exports, reçus)</div></li>
+              <li class="li"><div class="dot"></div><div>Suivi commandes, stock & notifications clients</div></li>
+              <li class="li"><div class="dot"></div><div>Support : création automatique de tickets & réponses</div></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Data & IA</h3>
+            <ul class="list">
+              <li class="li"><div class="dot"></div><div>Scraping light + nettoyage + push base</div></li>
+              <li class="li"><div class="dot"></div><div>Résumé/tri automatique (IA) de formulaires</div></li>
+              <li class="li"><div class="dot"></div><div>Dashboards : KPIs quotidiens par email</div></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Service Client</h3>
+            <ul class="list">
+              <li class="li"><div class="dot"></div><div>Routage intelligent des demandes</div></li>
+              <li class="li"><div class="dot"></div><div>Réponses templates + pièces jointes automatiques</div></li>
+              <li class="li"><div class="dot"></div><div>SLA & escalades (alertes, tags, priorités)</div></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Back‑office</h3>
+            <ul class="list">
+              <li class="li"><div class="dot"></div><div>Onboarding clients : étapes, documents, accès</div></li>
+              <li class="li"><div class="dot"></div><div>Archivage & conformité (RGPD/consentements)</div></li>
+              <li class="li"><div class="dot"></div><div>Nettoyage de bases & déduplication</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Parlons de ton automatisation</h2>
+        <p class="section-desc">Dis-moi où tu perds le plus de temps aujourd’hui — je te propose un plan simple en 24h.</p>
+        <div class="split">
+          <div class="card">
+            <form action="https://docs.google.com/forms/d/e/1FAIpQLSfsJ_mUdb5p3-WauSdvzF58aWNs4wn_y8zq1u_qBVs2CzznLw/viewform?embedded=true" method="POST">
+             <input type="text"   name="name"    placeholder="Ton prénom / Nom" required>
+           <input type="email"  name="email"   placeholder="Ton email" required>
+            <input type="text"   name="company" placeholder="Entreprise (optionnel)">
+            <textarea name="message" placeholder="Décris le process à automatiser…" required></textarea>
+            <button class="btn" type="submit">Envoyer</button>
+        </form>
+            <p class="section-desc" style="margin-top:10px; font-size:12px;">En envoyant ce formulaire, tu acceptes d’être recontacté·e. Aucune pub. Jamais.</p>
+          </div>
+          <div class="card">
+            <h3>Contact direct</h3>
+            <p>✉️ eowyne.pro@gmail.com<br/>💬 Discord/Slack sur demande<br/>📍 Remote · Europe</p>
+            <div class="list" style="margin-top:8px">
+              <div class="li"><div class="dot"></div><div>Audit éclair gratuit (20 min)</div></div>
+              <div class="li"><div class="dot"></div><div>Prototype en 48–72h sur un use‑case</div></div>
+              <div class="li"><div class="dot"></div><div>Maintenance & monitoring en option</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand"><div class="brand-badge"></div><span>OMNI</span></div>
+      <div>© <span id="y"></span> — Tous droits réservés</div>
+      <div><a href="#">About</a> · <a href="#">Contact</a> · <a href="#">Mentions légales</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // current year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
